@@ -53,3 +53,14 @@ def test_separate_invoices():
     assert second == [{"description": "Parcel VPS1002", "amount": 90}]
     assert billing.add_line("Extra", 20, first) is first
     assert len(first) == 2
+
+
+# AI-assisted (ChatGPT): regression check.
+def test_invoice_total():
+    assert billing.invoice_total([{"amount": 3000}, {"amount": 2500}]) == {
+        "subtotal": 5500, "discount": 275, "gst": 940, "total": 6165
+    }
+    assert billing.invoice_total([{"amount": 4000}])["total"] == 4720
+    assert billing.invoice_total([]) == {
+        "subtotal": 0, "discount": 0, "gst": 0, "total": 0
+    }
