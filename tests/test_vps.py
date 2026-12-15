@@ -26,3 +26,9 @@ def test_rounding_boundaries():
     assert billing.round_up_kg(4.01) == 5
     assert billing.round_up_kg(0.2) == 1
     assert billing.round_up_kg(4) == 4
+
+
+# AI-assisted (ChatGPT): regression check.
+def test_chargeable_weight():
+    assert billing.chargeable_weight(2, 40, 30, 20) == 5
+    assert billing.chargeable_weight(7.2, 10, 10, 10) == 8
