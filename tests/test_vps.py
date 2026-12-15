@@ -19,3 +19,10 @@ def test_summary_command(capsys):
     assert "Valid bookings: 11" in capsys.readouterr().out
 
 # ---- my own tests below ----
+
+
+# AI-assisted (ChatGPT): regression check.
+def test_rounding_boundaries():
+    assert billing.round_up_kg(4.01) == 5
+    assert billing.round_up_kg(0.2) == 1
+    assert billing.round_up_kg(4) == 4
