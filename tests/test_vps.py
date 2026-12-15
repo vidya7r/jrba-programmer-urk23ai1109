@@ -32,3 +32,9 @@ def test_rounding_boundaries():
 def test_chargeable_weight():
     assert billing.chargeable_weight(2, 40, 30, 20) == 5
     assert billing.chargeable_weight(7.2, 10, 10, 10) == 8
+
+
+# AI-assisted (ChatGPT): regression check.
+def test_old_invoice_amounts():
+    assert billing.parse_amount("Rs 1,250") == 1250
+    assert billing.parse_amount(" 980 ") == 980
