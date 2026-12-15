@@ -38,3 +38,9 @@ def test_chargeable_weight():
 def test_old_invoice_amounts():
     assert billing.parse_amount("Rs 1,250") == 1250
     assert billing.parse_amount(" 980 ") == 980
+
+
+# AI-assisted (ChatGPT): regression check.
+@pytest.mark.parametrize("amount, expected", [(4999, 0), (5000, 5), (19999, 5), (20000, 10)])
+def test_discount_thresholds(amount, expected):
+    assert billing.discount_percent(amount) == expected
