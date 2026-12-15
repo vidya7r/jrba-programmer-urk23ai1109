@@ -44,3 +44,12 @@ def test_old_invoice_amounts():
 @pytest.mark.parametrize("amount, expected", [(4999, 0), (5000, 5), (19999, 5), (20000, 10)])
 def test_discount_thresholds(amount, expected):
     assert billing.discount_percent(amount) == expected
+
+
+# AI-assisted (ChatGPT): regression check.
+def test_separate_invoices():
+    first = billing.add_line("Parcel VPS1001", 100)
+    second = billing.add_line("Parcel VPS1002", 90)
+    assert second == [{"description": "Parcel VPS1002", "amount": 90}]
+    assert billing.add_line("Extra", 20, first) is first
+    assert len(first) == 2
